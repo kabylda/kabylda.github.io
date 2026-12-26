@@ -16,7 +16,9 @@
     </script>
     <title>Adil Kabylda</title>
     <meta name="description" content="Adil Kabylda — postdoctoral researcher in Theoretical Chemical Physics at the University of Luxembourg, developing machine learning force fields for (bio)molecular simulations.">
-	<link rel="icon" type="image/svg" href="media/logo_red.svg">
+    <link rel="canonical" href="https://kabylda.github.io/">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="media/logo_red.svg">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="profile">
@@ -47,7 +49,6 @@
         "https://scholar.google.com/citations?user=BIi43qMAAAAJ",
         "https://orcid.org/0000-0002-8620-6135",
         "https://x.com/kabylda_",
-        "https://bsky.app/profile/kabylda.bsky.social",
         "https://www.linkedin.com/in/kabylda/"
       ]
     }
@@ -60,8 +61,7 @@
         gtag('js', new Date());
         gtag('config', 'G-KMZT3VV1C0');
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
+
     <style>
         :root[data-theme="light"] {
             --text-color: #484848;
@@ -158,7 +158,11 @@
             gap: 1.5em;
             margin-bottom: 2em;
         }
+        .profile-section picture {
+            flex-shrink: 0;
+        }
         .profile-image {
+            display: block;
             width: 200px;
             height: 200px;
             border-radius: 50%;
@@ -176,8 +180,13 @@
             flex-wrap: wrap;
         }
         .social-icon {
+            display: inline-block;
             font-size: 24px;
+            height: 1em;
+            width: auto;
+            fill: currentColor;
             color: var(--text-color);
+            vertical-align: -0.125em;
         }
         .news-item {
             margin: 10px 0;
@@ -195,9 +204,15 @@
             display: flex;
             flex-wrap: nowrap;
             justify-content: center;
+            align-items: center;
             gap: 0.5em;
             padding: 0.5em;
             overflow-x: auto;
+        }
+        .tablist {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0.5em;
         }
         ul {
             padding-left: 20px;
@@ -249,18 +264,24 @@
 <body>
     <header>
         <h1 class="sr-only">Adil Kabylda</h1>
-        <nav>
-            <button class="tab-button active" onclick="showTab('home')">Adil Kabylda</button>
-            <button class="tab-button" onclick="showTab('resume')">Resume</button>
-            <button class="tab-button" onclick="showTab('publications')">Publications</button>
-            <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+        <nav aria-label="Primary">
+            <div class="tablist" role="tablist" aria-label="Site sections">
+                <button type="button" id="tab-home" class="tab-button active" role="tab" aria-selected="true" aria-controls="home" onclick="showTab('home')">Adil Kabylda</button>
+                <button type="button" id="tab-resume" class="tab-button" role="tab" aria-selected="false" aria-controls="resume" onclick="showTab('resume')">Resume</button>
+                <button type="button" id="tab-publications" class="tab-button" role="tab" aria-selected="false" aria-controls="publications" onclick="showTab('publications')">Publications</button>
+            </div>
+            <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle colour theme">🌓</button>
         </nav>
     </header>
 
+    <main>
     <!-- Home Tab -->
-    <div id="home" class="tab-content active">
+    <div id="home" class="tab-content active" role="tabpanel" aria-labelledby="tab-home">
         <div class="profile-section">
-            <img src="media/photo.jpeg" class="profile-image" alt="Adil Kabylda">
+            <picture>
+                <source srcset="media/photo.webp" type="image/webp">
+                <img src="media/photo.jpeg" class="profile-image" alt="Adil Kabylda" width="270" height="270" fetchpriority="high">
+            </picture>
             <div class="text">
                 I am a postdoctoral researcher in the <a href="https://www.tcpunilu.com/" target="_blank" rel="noopener">Theoretical Chemical Physics</a> group at the University of Luxembourg,
                 where I recently obtained my Ph.D. under the supervision of Prof. Alexandre Tkatchenko. My research focuses on extending the applicability of 
@@ -281,10 +302,12 @@
         </div>
         <h2>Latest News</h2>
         <div class="news-section">
+            <b>12/2026</b> - Made SO3LR <a href="https://so3lr.github.io/flash/" target="_blank" rel="noopener">19&times; faster</a> in 150 agent hours (<a href="https://so3lr.github.io/gui/" target="_blank" rel="noopener">demo</a>)! <br>
+            <b>12/2026</b> - I gave an invited talk at the <a href="https://www.ccp4.ac.uk/" target="_blank" rel="noopener">CCP4</a> Meeting in Cambridge (<a href="https://mrclmb.ac.uk/" target="_blank" rel="noopener">MRC-LMB</a>, online) <br>
             <b>11/2026</b> - Thrilled to share that <a href="https://arxiv.org/abs/2611.06237" target="_blank" rel="noopener">SO3LR Tauri</a> is out on <em>arXiv</em> (<a href="https://github.com/general-molecular-simulations/so3lr" target="_blank" rel="noopener">github</a>)! <br>
             <b>10/2026</b> - My <a href="https://hdl.handle.net/10993/67501" target="_blank" rel="noopener">PhD thesis</a> received the 2026 Excellent Thesis Award! <br>
             <b>07/2026</b> - Our work on <a href="https://doi.org/10.1103/pv86-l9h7" target="_blank" rel="noopener">MBD-ML</a> is published in the first issue of <em>PRX Intelligence</em> <br>
-            <b>07/2026</b> - We organized a <a href="https://gpmlffworkshop.github.io/" target="_blank" rel="noopener">workshop</a> on general-purpose MLFFs (<a href="https://www.youtube.com/playlist?list=PLH8nRg854m3U" target="_blank" rel="noopener">recordings</a>) <br>
+            <b>07/2026</b> - We organized a <a href="https://gpmlffworkshop.github.io/" target="_blank" rel="noopener">workshop</a> on general-purpose MLFFs (<a href="https://www.youtube.com/@gp-mlff" target="_blank" rel="noopener">recordings</a>) <br>
             <b>06/2026</b> - I gave an invited talk at <a href="https://pasc-conference.org/editions/pasc26/presentation/?id=msa184&amp;sess=sess111" target="_blank" rel="noopener">PASC26</a> Minisymposium in Bern (online, <a href="media/pasc26_slides.pdf" target="_blank" rel="noopener">slides</a>) <br>
             <b>06/2026</b> - Honored to be selected as a delegate at the 56th <a href="https://achievement.org/summit/2026/" target="_blank" rel="noopener">International Achievement Summit</a> in Washington, DC! <br>
             <b>06/2026</b> - I will be spending the next several months at a stealth startup in Boston <br>
@@ -324,12 +347,12 @@
 			<b>06/2023</b> - Our paper on <a href="https://doi.org/10.1038/s41467-023-39214-w" target="_blank" rel="noopener">Efficient interatomic descriptors for MLFFs of extended molecules</a> is now published in <em>Nat. Commun.</em> <br>
 			<b>05/2023</b> - New website is up! <br>
             </span>
-            <button class="news-toggle" id="news-toggle-btn" onclick="toggleNews()">Show older news ▾</button>
+            <button type="button" class="news-toggle" id="news-toggle-btn" aria-expanded="false" aria-controls="older-news" onclick="toggleNews()">Show older news ▾</button>
         </div>
     </div>
 
     <!-- Resume Tab -->
-    <div id="resume" class="tab-content">
+    <div id="resume" class="tab-content" role="tabpanel" aria-labelledby="tab-resume">
 
         <h2>Education</h2>
         <ul>
@@ -384,7 +407,7 @@
         <li>2019, Member of <a href="https://2019.igem.org/Team:Moscow" target="_blank" rel="noopener">Team Moscow</a> at iGEM 2019:
             supervised a student in the kinetic modeling of biomolecular interactions</li>
         <li>2015 &#8211; 2016, Jury at Regional Chemistry Olympiad, Pavlodar, Kazakhstan</li>
-        <li>2015, Article Author <a href="https://www.instagram.com/oyla.xyz/" target="_blank" rel="noopener">OYLA</a> popular-scientific magazine, Almaty, Kazakhstan</li>
+        <li>2015, Article author for <a href="https://www.instagram.com/oyla.xyz/" target="_blank" rel="noopener">OYLA</a> popular-science magazine, Almaty, Kazakhstan</li>
         </ul>	
                 
         <h2>Miscellaneous</h2>
@@ -396,14 +419,20 @@
     </div>
 
     <!-- Publications Tab -->
-    <div id="publications" class="tab-content">
+    <div id="publications" class="tab-content" role="tabpanel" aria-labelledby="tab-publications">
 
 		<h2>Publications</h2>
-		18 publications (incl. 8 as first author); &gt;670 citations on
+		19 publications (incl. 9 as first author); &gt;670 citations on
 		<a href="https://scholar.google.com/citations?user=BIi43qMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>, h-index &ge;11.
 
 		<h3>(Co-)First Author</h3>
 		<ol class="pub-list">
+
+			<li>
+				<em><a href="https://arxiv.org/abs/2611.06237" target="_blank" rel="noopener">SO3LR Tauri: Generally Applicable Force Fields for Reactive (Bio)Molecular Simulations Covering the Periodic Table</a></em><br>
+				<b>A. Kabylda</b>, F.N. Brünig, M. Gallegos, J.T. Frank, E. Moerman, O.T. Unke, S. Chmiela, K.-R. Müller, A. Tkatchenko <br>
+				<em>arXiv</em> <b>2026</b>, 2611.06237
+			</li>
 
 			<li>
 				<em><a href="https://arxiv.org/abs/2605.28960" target="_blank" rel="noopener">How Atoms Interact Within Molecules</a></em><br>
@@ -456,7 +485,7 @@
 		</ol>
 
 		<h3>Contributing Author</h3>
-		<ol class="pub-list" start="9">
+		<ol class="pub-list" start="10">
 
 			<li>
 				<em><a href="https://doi.org/10.1103/pv86-l9h7" target="_blank" rel="noopener">MBD-ML: Many-Body Dispersion from Machine Learning for Molecules and Materials</a></em><br>
@@ -581,23 +610,21 @@
         </ul> -->
 
     </div>
+    </main>
 
     <footer>
         <ul>
             <li><a href="https://scholar.google.com/citations?user=BIi43qMAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar">
-                <i class="fa-brands fa-google-scholar social-icon"></i>
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M390.9 298.5c0 0 0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64h0c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0 512 202.7l-94.7 77.1z"/></svg>
             </a></li>
             <li><a href="https://orcid.org/0000-0002-8620-6135" target="_blank" rel="noopener" aria-label="ORCID">
-                <i class="fa-brands fa-orcid social-icon"></i>
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M294.75 188.19h-45.92V342h47.47c67.62 0 83.12-51.34 83.12-76.91 0-41.64-26.54-76.9-84.67-76.9zM256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm-80.79 360.76h-29.84v-207.5h29.84zm-14.92-231.14a19.57 19.57 0 1 1 19.57-19.57 19.64 19.64 0 0 1-19.57 19.57zM300 369h-81V161.26h80.6c76.73 0 110.44 54.83 110.44 103.85C410 318.39 368.38 369 300 369z"/></svg>
             </a></li>
             <li><a href="https://x.com/kabylda_" target="_blank" rel="noopener" aria-label="X (Twitter)">
-                <i class="fa-brands fa-x-twitter social-icon"></i>
-            </a></li>
-            <li><a href="https://bsky.app/profile/kabylda.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky">
-                <i class="fa-brands fa-bluesky social-icon"></i>
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
             </a></li>
             <li><a href="https://www.linkedin.com/in/kabylda/" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <i class="fa-brands fa-linkedin-in social-icon"></i>
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="0.875em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
             </a></li>
 
         </ul>
@@ -613,8 +640,12 @@
             const alreadyActive = target.classList.contains('active');
 
             // Update buttons
-            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
             button.classList.add('active');
+            button.setAttribute('aria-selected', 'true');
 
             // Update content
             document.querySelectorAll('.tab-content').forEach(content => {
@@ -646,6 +677,7 @@
             const older = document.getElementById('older-news');
             const btn = document.getElementById('news-toggle-btn');
             const hidden = older.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', String(!hidden));
             btn.textContent = hidden ? 'Show older news ▾' : 'Show fewer news ▴';
         }
 
